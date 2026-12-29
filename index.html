@@ -5,6 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta name="theme-color" content="#fff9ed">
+    <meta name="description" content="A little collection of creative works and spaces.">
+
     <title>My Little Corner</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,17 +16,24 @@
     <link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Manrope:wght@400;500;600;700;800&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
+
+    <!-- TOPBAR -->
 
     <div class="topbar">
         <span>WELCOME TO MY LITTLE CORNER</span>
         <span>OPEN 24/7</span>
     </div>
 
+
+    <!-- NAVIGATION -->
+
     <header class="navbar">
-        <a href="#" class="brand">N.</a>
+
+        <a href="#home" class="brand">N.</a>
 
         <nav>
             <a href="#channels">CHANNELS</a>
@@ -35,14 +45,15 @@
             <span></span>
             ONLINE
         </div>
+
     </header>
 
 
+    <!-- HERO -->
+
     <main>
 
-        <!-- HERO -->
-
-        <section class="hero">
+        <section class="hero" id="home">
 
             <div class="hero-left">
 
@@ -56,14 +67,17 @@
                 </h1>
 
                 <div class="hero-description">
+
                     <h2>Welcome to my corner.</h2>
+
                     <p>
-                        A little collection of my works,
-                        creative spaces, and other things.
+                        A little collection of my works, creative spaces, and other things.
                     </p>
+
                 </div>
 
                 <div class="hero-actions">
+
                     <a href="#works" class="btn btn-dark">
                         EXPLORE WORKS
                     </a>
@@ -71,6 +85,7 @@
                     <a href="#channels" class="btn btn-light">
                         FIND ME HERE
                     </a>
+
                 </div>
 
             </div>
@@ -79,7 +94,6 @@
             <div class="hero-right">
 
                 <div class="deco deco-star">✳</div>
-                <div class="deco deco-heart">♡</div>
 
                 <div class="photo-card">
 
@@ -89,7 +103,10 @@
                     </div>
 
                     <div class="photo-frame">
-                        <img src="artworks/honey.jpg" alt="Profile photo">
+                        <img
+                            src="artworks/honey.jpg"
+                            alt="Photo album"
+                        >
                     </div>
 
                     <div class="photo-bottom">
@@ -97,6 +114,8 @@
                     </div>
 
                 </div>
+
+                <div class="deco deco-heart">♡</div>
 
                 <div class="floating-note">
                     <span>currently</span>
@@ -108,50 +127,57 @@
         </section>
 
 
-        <!-- MOVING TEXT -->
+        <!-- TICKER -->
 
         <div class="ticker">
+
             <div class="ticker-track">
-                <span>CREATIVE SPACE</span>
-                <span>DESIGN</span>
-                <span>VISUALS</span>
-                <span>ARTWORKS</span>
-                <span>CREATIVE SPACE</span>
-                <span>DESIGN</span>
-                <span>VISUALS</span>
-                <span>ARTWORKS</span>
+
+                <span>CREATIVE THINGS</span>
+                <span>MADE WITH LOVE</span>
+                <span>DESIGN AND MORE</span>
+                <span>CREATIVE THINGS</span>
+                <span>MADE WITH LOVE</span>
+                <span>DESIGN AND MORE</span>
+
             </div>
+
         </div>
 
 
         <!-- CHANNELS -->
 
-        <section class="channels section" id="channels">
+        <section class="section channels" id="channels">
 
             <div class="section-heading">
+
                 <div>
                     <span class="eyebrow">AROUND THE INTERNET</span>
-                    <h2>FIND ME<br>HERE<span>.</span></h2>
+
+                    <h2>FIND ME<br><span>HERE.</span></h2>
                 </div>
 
                 <p>
-                    My stores, studio, and other spaces.
+                    A few spaces where you can find me and my projects.
                 </p>
+
             </div>
 
 
             <div class="channel-grid">
 
-                <a href="https://t.me/shevars"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="channel-card pink">
+                <a
+                    href="https://t.me/shevars"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="channel-card pink"
+                >
 
                     <div class="channel-symbol">S</div>
 
                     <div class="channel-info">
                         <h3>SHEVARS</h3>
-                        <span>FREEBIES CHANNEL</span>
+                        <span>TELEGRAM</span>
                     </div>
 
                     <span class="channel-arrow">↗</span>
@@ -159,16 +185,18 @@
                 </a>
 
 
-                <a href="https://t.me/shevarrs"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="channel-card yellow">
+                <a
+                    href="https://t.me/shevarrs"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="channel-card yellow"
+                >
 
                     <div class="channel-symbol">S</div>
 
                     <div class="channel-info">
                         <h3>SHEVARRS</h3>
-                        <span>DESIGN CLASS</span>
+                        <span>TELEGRAM</span>
                     </div>
 
                     <span class="channel-arrow">↗</span>
@@ -176,16 +204,18 @@
                 </a>
 
 
-                <a href="https://t.me/varsstudio"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="channel-card blue">
+                <a
+                    href="https://t.me/varsstudio"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="channel-card blue"
+                >
 
                     <div class="channel-symbol">V</div>
 
                     <div class="channel-info">
-                        <h3>VARSSTUDIO</h3>
-                        <span>update juga alhamdulillah</span>
+                        <h3>VARRSTUDIO</h3>
+                        <span>TELEGRAM</span>
                     </div>
 
                     <span class="channel-arrow">↗</span>
@@ -193,10 +223,12 @@
                 </a>
 
 
-                <a href="https://www.tiktok.com/@hokeonn"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="channel-card purple">
+                <a
+                    href="https://www.tiktok.com/@hokeonn"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="channel-card purple"
+                >
 
                     <div class="channel-symbol">T</div>
 
@@ -214,29 +246,34 @@
         </section>
 
 
-        <!-- ARTWORKS -->
+        <!-- WORKS -->
 
-        <section class="works section" id="works">
+        <section class="section works" id="works">
 
             <div class="works-heading">
 
                 <div>
-                    <span class="eyebrow">A COLLECTION OF VISUALS</span>
-                    <h2>THE<br>GALLERY<span>.</span></h2>
+                    <span class="eyebrow">A FEW THINGS I'VE MADE</span>
+
+                    <h2>MY<br><span>WORKS.</span></h2>
                 </div>
 
                 <div class="works-side">
+
                     <p>
-                        A selection of things I've made.
+                        Some of my designs and little creative experiments.
                     </p>
 
-                    <span class="gallery-decoration">
-                        TAKE A LOOK AROUND
-                    </span>
+                    <div class="gallery-decoration">
+                        A COLLECTION OF WORKS
+                    </div>
+
                 </div>
 
             </div>
 
+
+            <!-- ARTWORKS ARE GENERATED BY JAVASCRIPT -->
 
             <div class="artwork-grid" id="artworkGrid"></div>
 
@@ -245,30 +282,37 @@
 
         <!-- CONTACT -->
 
-        <section class="contact section" id="contact">
+        <section class="contact" id="contact">
 
             <div class="contact-inner">
 
                 <span class="eyebrow">GET IN TOUCH</span>
 
-                <h2>LET'S<br>CONNECT<span>.</span></h2>
+                <h2>
+                    LET'S<br>
+                    CONNECT<span>.</span>
+                </h2>
 
                 <p>
                     For inquiries and collaborations.
                 </p>
 
-                <a href="https://t.me/compoose"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn btn-dark">
+                <a
+                    href="https://www.tiktok.com/@hokeonn"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-dark"
+                >
                     SAY HELLO ↗
                 </a>
 
-            </div>
+                <div class="contact-bottom">
 
-            <div class="contact-bottom">
-                <span>THANKS FOR VISITING</span>
-                <span>SEE YOU AROUND</span>
+                    <span>THANKS FOR VISITING</span>
+                    <span>SEE YOU AROUND</span>
+
+                </div>
+
             </div>
 
         </section>
@@ -276,35 +320,54 @@
     </main>
 
 
+    <!-- FOOTER -->
+
     <footer class="footer">
 
-        <a href="#" class="brand">N.</a>
+        <a href="#home" class="brand">N.</a>
 
         <span>© 2026</span>
 
-        <a href="#" class="back-top">BACK TO TOP ↑</a>
+        <a href="#home" class="back-top">
+            BACK TO TOP ↑
+        </a>
 
     </footer>
 
 
-    <!-- IMAGE PREVIEW -->
+    <!-- LIGHTBOX -->
 
     <div class="lightbox" id="lightbox">
 
-        <button class="lightbox-close" id="lightboxClose">×</button>
+        <button
+            class="lightbox-close"
+            id="lightboxClose"
+            aria-label="Close image"
+        >
+            ×
+        </button>
 
-        <button class="lightbox-prev" id="lightboxPrev">←</button>
+        <button
+            class="lightbox-prev"
+            id="lightboxPrev"
+            aria-label="Previous image"
+        >
+            ‹
+        </button>
 
         <div class="lightbox-image-wrap">
             <img src="" alt="Artwork preview" id="lightboxImage">
         </div>
 
-        <button class="lightbox-next" id="lightboxNext">→</button>
+        <button
+            class="lightbox-next"
+            id="lightboxNext"
+            aria-label="Next image"
+        >
+            ›
+        </button>
 
     </div>
-
-
-    <script src="script.js"></script>
 
 </body>
 </html>
