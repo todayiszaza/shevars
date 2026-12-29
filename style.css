@@ -976,3 +976,331 @@ button {
         font-size: 11px;
     }
 }
+
+
+/* ==================================
+   FULL WEBSITE MOBILE RESPONSIVE FIX
+================================== */
+
+@media screen and (max-width: 650px) {
+
+    * {
+        box-sizing: border-box;
+    }
+
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: clip;
+    }
+
+    img {
+        max-width: 100%;
+    }
+
+    /* TOPBAR */
+
+    .topbar {
+        width: 100%;
+        padding: 8px 5%;
+        gap: 10px;
+        font-size: 7px;
+    }
+
+    /* NAVBAR */
+
+    .navbar {
+        width: 100%;
+        padding: 15px 5%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 15px;
+    }
+
+    .navbar nav {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .navbar nav a {
+        font-size: 8px;
+    }
+
+    /* HERO */
+
+    .hero {
+        width: 100%;
+        min-height: auto;
+        padding: 55px 7% 45px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 25px;
+        overflow: hidden;
+    }
+
+    .hero-left,
+    .hero-right {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .hero h1 {
+        font-size: clamp(55px, 15vw, 90px);
+        letter-spacing: -3px;
+        line-height: .9;
+        overflow-wrap: normal;
+    }
+
+    .hero-description {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .hero-description h2 {
+        font-size: clamp(17px, 5vw, 22px);
+    }
+
+    .hero-description p {
+        font-size: 11px;
+    }
+
+    .hero-actions {
+        width: 100%;
+        gap: 12px;
+    }
+
+    .btn {
+        padding: 13px 15px;
+        font-size: 8px;
+    }
+
+    /* HERO PHOTO */
+
+    .hero-right {
+        min-height: auto;
+        padding: 35px 0 45px;
+        justify-content: center;
+    }
+
+    .photo-card {
+        width: min(75%, 250px);
+        max-width: 100%;
+    }
+
+    .photo-frame,
+    .photo-frame img {
+        width: 100%;
+    }
+
+    .photo-frame img {
+        height: auto;
+        object-fit: contain;
+    }
+
+    /* TICKER */
+
+    .ticker {
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .ticker-track {
+        width: max-content;
+    }
+
+    /* ALL SECTIONS */
+
+    .section {
+        width: 100%;
+        max-width: 100%;
+        padding: 65px 7%;
+        overflow: hidden;
+    }
+
+    .section-heading,
+    .works-heading {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .section-heading h2,
+    .works-heading h2 {
+        max-width: 100%;
+        font-size: clamp(48px, 13vw, 75px);
+        letter-spacing: -2px;
+    }
+
+    .section-heading > p,
+    .works-side {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* CHANNELS */
+
+    .channel-grid {
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .channel-card {
+        width: 100%;
+        min-width: 0;
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .channel-symbol {
+        width: 48px;
+        height: 48px;
+        font-size: 24px;
+    }
+
+    .channel-info {
+        min-width: 0;
+    }
+
+    .channel-info h3 {
+        font-size: 17px;
+        overflow-wrap: anywhere;
+    }
+
+    /* ARTWORKS */
+
+    .artwork-grid {
+        width: 100%;
+        columns: 2;
+        column-gap: 12px;
+    }
+
+    .artwork-item {
+        width: 100%;
+        max-width: 100%;
+        padding: 5px;
+        margin-bottom: 12px;
+        break-inside: avoid;
+    }
+
+    .artwork-item img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
+    /* CONTACT */
+
+    .contact {
+        width: 100%;
+        max-width: 100%;
+        padding: 75px 7% 30px;
+        overflow: hidden;
+    }
+
+    .contact-inner {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .contact h2 {
+        width: 100%;
+        max-width: 100%;
+        font-size: clamp(42px, 11vw, 68px);
+        line-height: .98;
+        letter-spacing: -2px;
+        margin: 25px 0;
+    }
+
+    .contact-inner > p:not(.eyebrow) {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .contact-bottom {
+        width: 100%;
+        gap: 10px;
+        margin-top: 65px;
+        font-size: 7px;
+    }
+
+    .contact-bottom span {
+        white-space: nowrap;
+    }
+
+    /* FOOTER */
+
+    .footer {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 20px 5%;
+        gap: 10px;
+    }
+
+    .footer .brand {
+        font-size: 22px;
+    }
+
+    .footer span,
+    .back-top {
+        font-size: 7px;
+        white-space: nowrap;
+    }
+
+    /* LIGHTBOX */
+
+    .lightbox {
+        width: 100%;
+        padding: 50px 40px;
+        overflow: hidden;
+    }
+
+    .lightbox-image-wrap {
+        max-width: 100%;
+    }
+
+    .lightbox-image-wrap img {
+        max-width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
+}
+
+
+/* EXTRA SMALL PHONES */
+
+@media screen and (max-width: 380px) {
+
+    .hero h1 {
+        font-size: 54px;
+    }
+
+    .hero-actions {
+        flex-wrap: wrap;
+    }
+
+    .channel-card {
+        padding: 12px;
+    }
+
+    .channel-info h3 {
+        font-size: 15px;
+    }
+
+    .artwork-grid {
+        columns: 1;
+    }
+
+    .contact h2 {
+        font-size: 42px;
+    }
+
+}
