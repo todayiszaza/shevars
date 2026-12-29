@@ -1,166 +1,222 @@
 
-const artworkGrid = document.getElementById("artworkGrid");
+document.addEventListener("DOMContentLoaded", () => {
 
+    const artworkGrid = document.getElementById("artworkGrid");
 
-// ARTWORK FILES
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
 
-const artworks = [
-    ...Array.from({ length: 10 }, (_, i) =>
-        `artworks/design-${i + 1}.jpg`
-    ),
+    const closeButton = document.getElementById("lightboxClose");
+    const prevButton = document.getElementById("lightboxPrev");
+    const nextButton = document.getElementById("lightboxNext");
 
-    ...Array.from({ length: 9 }, (_, i) =>
-        `artworks/tg-${i + 1}.jpg`
-    )
-];
+    const artworks = [
+        ...Array.from(
+            { length: 10 },
+            (_, i) => `artworks/design-${i + 1}.jpg`
+        ),
 
+        ...Array.from(
+            { length: 9 },
+            (_, i) => `artworks/tg-${i + 1}.jpg`
+        )
+    ];
 
-// DISPLAY IMAGES
+    let currentIndex = 0;
 
-artworks.forEach((src, index) => {
+    // CREATE ARTWORKS
 
-    const card = document.createElement("div");
-    card.className = "artwork-item";
+    artworks.forEach((src, index) => {
 
-    const image = document.createElement("img");
+        const item = document.createElement("div");
+        item.className = "artwork-item";
 
-    image.src = src;
-    image.alt = "Artwork";
-    image.loading = "lazy";
+        const image = document.createElement("img");
 
-    card.appendChild(image);
+        image.src = src;
+        image.alt = "Artwork";
+        image.loading = "lazy";
+        image.decoding = "async";
 
-    card.addEventListener("click", () => {
-        openLightbox(index);
+        image.addEventListener("error", () => {
+            item.remove();
+            console.warn("Image not found:", src);
+        });
+
+        item.appendChild(image);
+
+        item.addEventListener("click", () => {
+            openLightbox(index);
+        });
+
+        artworkGrid.appendChild(item);
+
     });
 
-    artworkGrid.appendChild(card);
 
-});
+    // OPEN LIGHTBOX
 
+    function openLightbox(index) {
 
-// LIGHTBOX
+        currentIndex = index;
 
-const lightbox = document.getElementById("lightbox");
-const lightboxImage = document.getElementById("lightboxImage");
+        lightboxImage.src = artworks[currentIndex];
 
-const closeButton = document.getElementById("lightboxClose");
-const previousButton = document.getElementById("lightboxPrev");
-const nextButton = document.getElementById("lightboxNext");
+        lightbox.classList.add("active");
 
-let currentIndex = 0;
+        document.body.style.overflow = "hidden";
 
-
-function openLightbox(index) {
-
-    currentIndex = index;
-
-    updateLightbox();
-
-    lightbox.classList.add("active");
-    document.body.style.overflow = "hidden";
-
-}
-
-
-function updateLightbox() {
-
-    lightboxImage.src = artworks[currentIndex];
-
-}
-
-
-function closeLightbox() {
-
-    lightbox.classList.remove("active");
-    document.body.style.overflow = "";
-
-}
-
-
-function nextArtwork() {
-
-    currentIndex = (currentIndex + 1) % artworks.length;
-
-    updateLightbox();
-
-}
-
-
-function previousArtwork() {
-
-    currentIndex =
-        (currentIndex - 1 + artworks.length) % artworks.length;
-
-    updateLightbox();
-
-}
-
-
-closeButton.addEventListener("click", closeLightbox);
-
-nextButton.addEventListener("click", nextArtwork);
-
-previousButton.addEventListener("click", previousArtwork);
-
-
-lightbox.addEventListener("click", (event) => {
-
-    if (event.target === lightbox) {
-        closeLightbox();
     }
 
-});
 
+    // CLOSE LIGHTBOX
 
-document.addEventListener("keydown", (event) => {
+    function closeLightbox() {
 
-    if (!lightbox.classList.contains("active")) return;
+        lightbox.classList.remove("active");
 
-    if (event.key === "Escape") {
-        closeLightbox();
+        document.body.style.overflow = "";
+
+        lightboxImage.src = "";
+
     }
 
-    if (event.key === "ArrowRight") {
-        nextArtwork();
+
+    // NEXT IMAGE
+
+    function nextImage() {
+
+        currentIndex++;
+
+        if (currentIndex >= artworks.length) {
+            currentIndex = 0;
+        }
+
+        lightboxImage.src = artworks[currentIndex];
+
     }
 
-    if (event.key === "ArrowLeft") {
-        previousArtwork();
+
+    // PREVIOUS IMAGE
+
+    function previousImage() {
+
+        currentIndex--;
+
+        if (currentIndex < 0) {
+            currentIndex = artworks.length - 1;
+        }
+
+        lightboxImage.src = artworks[currentIndex];
+
     }
 
-});
+
+    // BUTTON EVENTS
+
+    closeButton.addEventListener("click", closeLightbox);
+
+    nextButton.addEventListener("click", nextImage);
+
+    prevButton.addEventListener("click", previousImage);
 
 
-// SCROLL REVEAL
+    // CLICK OUTSIDE IMAGE TO CLOSE
 
-const revealElements = document.querySelectorAll(
-    ".channel-card, .works-heading, .artwork-item, .contact-inner"
-);
+    lightbox.addEventListener("click", (event) => {
 
-const observer = new IntersectionObserver((entries) => {
-
-    entries.forEach((entry) => {
-
-        if (entry.isIntersecting) {
-
-            entry.target.classList.add("visible");
-
-            observer.unobserve(entry.target);
-
+        if (event.target === lightbox) {
+            closeLightbox();
         }
 
     });
 
-}, {
-    threshold: 0.1
-});
+
+    // KEYBOARD CONTROLS
+
+    document.addEventListener("keydown", (event) => {
+
+        if (!lightbox.classList.contains("active")) {
+            return;
+        }
+
+        if (event.key === "Escape") {
+            closeLightbox();
+        }
+
+        if (event.key === "ArrowRight") {
+            nextImage();
+        }
+
+        if (event.key === "ArrowLeft") {
+            previousImage();
+        }
+
+    });
 
 
-revealElements.forEach((element) => {
+    // MOBILE SWIPE
 
-    element.classList.add("reveal-item");
+    let touchStartX = 0;
+    let touchEndX = 0;
 
-    observer.observe(element);
+    lightbox.addEventListener("touchstart", (event) => {
+
+        touchStartX = event.changedTouches[0].screenX;
+
+    }, { passive: true });
+
+
+    lightbox.addEventListener("touchend", (event) => {
+
+        touchEndX = event.changedTouches[0].screenX;
+
+        const difference = touchStartX - touchEndX;
+
+        if (Math.abs(difference) < 50) {
+            return;
+        }
+
+        if (difference > 0) {
+            nextImage();
+        } else {
+            previousImage();
+        }
+
+    }, { passive: true });
+
+
+    // SCROLL REVEAL
+
+    const revealElements = document.querySelectorAll(
+        ".channel-card, .artwork-item, .section-heading, .works-heading"
+    );
+
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach((entry) => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("visible");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.08
+    });
+
+
+    revealElements.forEach((element) => {
+
+        element.classList.add("reveal-item");
+
+        observer.observe(element);
+
+    });
 
 });
